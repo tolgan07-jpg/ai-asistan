@@ -197,6 +197,29 @@
     .block-value{font-size:.88rem}
     .warn-box{background:var(--status-warn-bg);border:1px solid var(--status-warn);color:var(--text-primary);border-radius:var(--radius-md);padding:8px 11px;font-size:.8rem}
 
+    .meal-slot{display:flex;flex-direction:column;gap:6px}
+    .slot-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .recipe-panel{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;gap:10px}
+    .recipe-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .recipe-title{font-size:.95rem;font-weight:800}
+    .recipe-time{font-size:.76rem;font-weight:700;color:var(--text-secondary)}
+    .portion-toggle{display:inline-flex;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:999px;padding:3px;align-self:flex-start}
+    .portion-toggle button{border:none;background:transparent;color:var(--text-secondary);padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;cursor:pointer}
+    .portion-toggle button.active{background:var(--accent-primary);color:var(--accent-primary-text)}
+    .recipe-sub{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+    .recipe-ing,.recipe-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.88rem}
+    .recipe-ing li{display:flex;gap:8px;align-items:baseline}
+    .recipe-ing .mark{width:16px;flex-shrink:0;color:var(--text-muted);text-align:center}
+    .recipe-ing li.have .mark{color:var(--status-ok);font-weight:800}
+    .recipe-ing li.have .ing-text{color:var(--text-muted)}
+    .recipe-steps{counter-reset:step;gap:8px}
+    .recipe-steps li{counter-increment:step;display:flex;gap:9px;align-items:flex-start}
+    .recipe-steps li::before{content:counter(step);flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--text-primary);font-size:.72rem;font-weight:800;display:grid;place-items:center;margin-top:1px}
+    .recipe-tip{font-size:.8rem;color:var(--text-secondary);font-style:italic}
+    .recipe-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .recipe-actions a.chip-btn{text-decoration:none;color:var(--text-primary)}
+    .recipe-loading{display:flex;align-items:center;gap:9px;font-size:.84rem;color:var(--text-secondary)}
+    .recipe-error{font-size:.84rem;color:var(--urgent-color)}
     .pantry-toggle-row{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;cursor:pointer}
     .pantry-box{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:14px;margin-bottom:16px}
     .pantry-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
@@ -242,9 +265,9 @@
           <div class="brand-text"><h1>AI Asistanım</h1></div>
         </div>
         <div class="header-actions">
-          <button type="button" id="openBackupBtn" class="icon-pill-btn" data-i18n-title="ttl_backup" title="Veri Yedekleme">💾 <span data-i18n="backup_btn">Yedek</span></button>
-          <button type="button" id="openSettingsBtn" class="icon-pill-btn" data-i18n-title="ttl_settings" title="Ayarlar">⚙️</button>
-          <button type="button" id="themeToggleBtn" class="icon-pill-btn" data-i18n-title="ttl_theme" title="Gündüz / Gece Modu">
+          <button type="button" id="openBackupBtn" class="icon-pill-btn" title="Veri Yedekleme" aria-label="Veri Yedekleme">💾 <span>Yedek</span></button>
+          <button type="button" id="openSettingsBtn" class="icon-pill-btn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+          <button type="button" id="themeToggleBtn" class="icon-pill-btn" title="Gündüz / Gece Modu" aria-label="Gündüz / Gece Modu">
             <span id="themeIcon">☀️</span><span id="themeLabel">Gündüz</span>
           </button>
         </div>
@@ -257,37 +280,37 @@
         </div>
         <div class="api-controls" id="apiControls">
           <div class="api-input-wrap">
-            <input type="password" id="apiKeyInput" class="api-input" data-i18n-ph="api_ph" placeholder="Gemini API anahtarınızı yapıştırın (AIza...)" autocomplete="off" />
+            <input type="password" id="apiKeyInput" class="api-input" placeholder="Gemini API anahtarınızı yapıştırın (AIza...)" autocomplete="off" />
             <button type="button" id="toggleKeyBtn" class="toggle-visibility-btn" aria-label="Göster/Gizle">👁</button>
           </div>
-          <button type="button" id="saveKeyBtn" class="btn-secondary" data-i18n="save">Kaydet</button>
-          <button type="button" id="clearKeyBtn" class="btn-danger-ghost" style="display:none;" data-i18n="delete">Sil</button>
+          <button type="button" id="saveKeyBtn" class="btn-secondary">Kaydet</button>
+          <button type="button" id="clearKeyBtn" class="btn-danger-ghost" style="display:none;">Sil</button>
         </div>
       </div>
     </header>
 
     <div class="backup-banner" id="backupBanner" role="status" hidden>
       <span id="backupBannerText"></span>
-      <button type="button" class="chip-btn" id="backupBannerBtn" data-i18n="backup_now">Yedekle</button>
+      <button type="button" class="chip-btn" id="backupBannerBtn">Yedekle</button>
       <button type="button" class="mini-icon-btn" id="backupBannerClose" aria-label="Kapat">✕</button>
     </div>
 
     <section class="today-dashboard" aria-label="Bugün">
       <div class="today-top">
-        <div class="today-title">⚡ <span data-i18n="today_title">Bugün</span></div>
+        <div class="today-title">⚡ <span>Bugün</span></div>
         <span class="today-date-pill" id="todayDateLabel"></span>
       </div>
       <div class="today-grid">
         <div class="today-stat">
-          <span class="today-stat-label">⏱️ <span data-i18n="lbl_shift">Vardiya & Çıkış</span></span>
+          <span class="today-stat-label">⏱️ <span>Vardiya & Çıkış</span></span>
           <span class="today-stat-value" id="todayShiftSummary"></span>
         </div>
         <div class="today-stat">
-          <span class="today-stat-label">🍽️ <span data-i18n="lbl_meal">Bugünün Menüsü</span></span>
+          <span class="today-stat-label">🍽️ <span>Bugünün Menüsü</span></span>
           <span class="today-stat-value" id="todayMealSummary"></span>
         </div>
         <div class="today-stat">
-          <span class="today-stat-label">📌 <span data-i18n="lbl_tasks">Bekleyen Görevler</span></span>
+          <span class="today-stat-label">📌 <span>Bekleyen Görevler</span></span>
           <span class="today-stat-value" id="todayTaskSummary"></span>
         </div>
       </div>
@@ -298,66 +321,66 @@
     </section>
 
     <nav class="tab-nav" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="panelNotes"><span>📝</span><span data-i18n="tab_notes">Not & Görev</span></button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panelShift"><span>⏱️</span><span data-i18n="tab_shift">Vardiya</span></button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panelMeals"><span>🍽️</span><span data-i18n="tab_meals">Yemek</span></button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="panelNotes"><span>📝</span><span>Not & Görev</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panelShift"><span>⏱️</span><span>Vardiya</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="panelMeals"><span>🍽️</span><span>Yemek</span></button>
     </nav>
 
     <!-- SEKME 1 -->
     <section id="panelNotes" class="tab-panel active" role="tabpanel">
       <div class="card-box">
         <div class="card-top-row">
-          <label for="noteInput" class="section-label">📝 <span data-i18n="note_label">Notunuzu Yazın veya Söyleyin</span></label>
+          <label for="noteInput" class="section-label">📝 <span>Notunuzu Yazın veya Söyleyin</span></label>
           <div class="chip-group">
-            <button type="button" id="voiceNoteBtn" class="chip-btn">🎤 <span id="voiceLabel" data-i18n="voice_btn">Sesle Yaz</span></button>
-            <button type="button" id="clearNoteBtn" class="chip-btn" data-i18n="clear_btn">Temizle</button>
+            <button type="button" id="voiceNoteBtn" class="chip-btn">🎤 <span id="voiceLabel">Sesle Yaz</span></button>
+            <button type="button" id="clearNoteBtn" class="chip-btn">Temizle</button>
           </div>
         </div>
-        <textarea id="noteInput" class="main-textarea" data-i18n-ph="note_ph" placeholder="Örn: Perşembe saat 14:00'te dişçi randevum var, sakın geçirme. Akşam marketten süt ve kahve alınacak..."></textarea>
+        <textarea id="noteInput" class="main-textarea" placeholder="Örn: Perşembe saat 14:00'te dişçi randevum var, sakın geçirme. Akşam marketten süt ve kahve alınacak..."></textarea>
         <button type="button" id="analyzeNoteBtn" class="btn-primary">
-          <span class="btn-icon">✨</span><span class="btn-label" data-i18n="analyze_btn">AI ile Düzenle & Vardiya Kontrol Et</span>
+          <span class="btn-icon">✨</span><span class="btn-label">AI ile Düzenle & Vardiya Kontrol Et</span>
         </button>
         <div id="noteAlertBox" class="alert-box" role="alert"><span id="noteAlertIcon">⚠️</span><span id="noteAlertMessage"></span></div>
       </div>
 
       <div class="manual-add-bar">
         <select id="manualCategory" class="manual-select" aria-label="Kategori">
-          <option value="tasks" data-i18n="cat_task">📌 Görev</option>
-          <option value="shopping" data-i18n="cat_shop">🛒 Alınacak</option>
-          <option value="reminders" data-i18n="cat_rem">⏰ Hatırlatma</option>
+          <option value="tasks">📌 Görev</option>
+          <option value="shopping">🛒 Alınacak</option>
+          <option value="reminders">⏰ Hatırlatma</option>
         </select>
-        <input type="text" id="manualItemInput" class="manual-input" data-i18n-ph="manual_ph" placeholder="Hızlı manuel madde ekle..." />
+        <input type="text" id="manualItemInput" class="manual-input" placeholder="Hızlı manuel madde ekle..." />
         <input type="datetime-local" id="manualDate" class="manual-select" aria-label="Tarih" />
         <select id="manualRepeat" class="manual-select" aria-label="Tekrar">
-          <option value="none" data-i18n="repeat_none">Tekrar yok</option>
-          <option value="daily" data-i18n="repeat_daily">Her gün</option>
-          <option value="weekly" data-i18n="repeat_weekly">Her hafta</option>
-          <option value="monthly" data-i18n="repeat_monthly">Her ay</option>
+          <option value="none">Tekrar yok</option>
+          <option value="daily">Her gün</option>
+          <option value="weekly">Her hafta</option>
+          <option value="monthly">Her ay</option>
         </select>
-        <button type="button" id="manualAddBtn" class="btn-secondary" data-i18n="add_btn">+ Ekle</button>
+        <button type="button" id="manualAddBtn" class="btn-secondary">+ Ekle</button>
       </div>
 
       <div class="results-header">
-        <div class="results-title">🗂️ <span data-i18n="cards_title">Kartlarınız</span><span class="total-badge" id="totalCardsBadge">0</span></div>
+        <div class="results-title">🗂️ <span>Kartlarınız</span><span class="total-badge" id="totalCardsBadge">0</span></div>
         <div class="results-actions">
           <button type="button" id="hideDoneBtn" class="chip-btn"></button>
-          <button type="button" id="clearDoneBtn" class="chip-btn" style="display:none;" data-i18n="clear_done_btn">Tamamlananları Temizle</button>
-          <button type="button" id="shareCardsBtn" class="chip-btn" style="display:none;" data-i18n="share_cards_btn">📤 Paylaş</button>
-          <button type="button" id="clearAllCardsBtn" class="btn-danger-ghost" style="display:none;" data-i18n="clear_all_btn">Tümünü Sil</button>
+          <button type="button" id="clearDoneBtn" class="chip-btn" style="display:none;">Tamamlananları Temizle</button>
+          <button type="button" id="shareCardsBtn" class="chip-btn" style="display:none;">📤 Paylaş</button>
+          <button type="button" id="clearAllCardsBtn" class="btn-danger-ghost" style="display:none;">Tümünü Sil</button>
         </div>
       </div>
 
       <div class="categories-grid">
         <div class="category-column cat-tasks">
-          <div class="category-header"><div class="category-title-wrap"><span class="cat-dot"></span><h2 class="category-title" data-i18n="col_tasks">Yapılacak Görevler</h2></div><span class="cat-count" id="count-tasks">0</span></div>
+          <div class="category-header"><div class="category-title-wrap"><span class="cat-dot"></span><h2 class="category-title">Yapılacak Görevler</h2></div><span class="cat-count" id="count-tasks">0</span></div>
           <div class="cards-list" id="list-tasks"></div>
         </div>
         <div class="category-column cat-shopping">
-          <div class="category-header"><div class="category-title-wrap"><span class="cat-dot"></span><h2 class="category-title" data-i18n="col_shop">Alınacaklar / İhtiyaçlar</h2></div><span class="cat-count" id="count-shopping">0</span></div>
+          <div class="category-header"><div class="category-title-wrap"><span class="cat-dot"></span><h2 class="category-title">Alınacaklar / İhtiyaçlar</h2></div><span class="cat-count" id="count-shopping">0</span></div>
           <div class="cards-list" id="list-shopping"></div>
         </div>
         <div class="category-column cat-reminders">
-          <div class="category-header"><div class="category-title-wrap"><span class="cat-dot"></span><h2 class="category-title" data-i18n="col_rem">Hatırlatmalar & Özet</h2></div><span class="cat-count" id="count-reminders">0</span></div>
+          <div class="category-header"><div class="category-title-wrap"><span class="cat-dot"></span><h2 class="category-title">Hatırlatmalar & Özet</h2></div><span class="cat-count" id="count-reminders">0</span></div>
           <div class="cards-list" id="list-reminders"></div>
         </div>
       </div>
@@ -369,24 +392,24 @@
         <div class="route-rule-banner" id="routeBanner"></div>
 
         <div class="goal-row" style="margin-top:0;">
-          <label for="weekSelect" class="goal-label">🗓️ <span data-i18n="week_label">Hangi hafta için?</span></label>
+          <label for="weekSelect" class="goal-label">🗓️ <span>Hangi hafta için?</span></label>
           <select id="weekSelect" class="goal-input">
-            <option value="this" data-i18n="week_this">Bu hafta</option>
-            <option value="next" data-i18n="week_next">Gelecek hafta</option>
+            <option value="this">Bu hafta</option>
+            <option value="next">Gelecek hafta</option>
           </select>
         </div>
 
-        <div class="card-top-row" style="margin-top:14px;margin-bottom:4px;"><span class="section-label">📅 <span data-i18n="shift_label">Vardiya Programınız</span></span></div>
-        <p class="modal-desc" data-i18n="shift_hint">Her gün için vardiyanı seç. Seçmediğin günler OFF sayılır.</p>
+        <div class="card-top-row" style="margin-top:14px;margin-bottom:4px;"><span class="section-label">📅 <span>Vardiya Programınız</span></span></div>
+        <p class="modal-desc">Her gün için vardiyanı seç. Seçmediğin günler OFF sayılır.</p>
         <div class="shift-grid" id="shiftGrid"></div>
 
         <div class="goal-row">
-          <label for="goalInput" class="goal-label">🎯 <span data-i18n="goal_label">Boş Zaman Önceliğiniz (İsteğe Bağlı)</span></label>
-          <input type="text" id="goalInput" class="goal-input" data-i18n-ph="goal_ph" placeholder="Örn: Günde 1 saat spor veya kişisel proje" />
+          <label for="goalInput" class="goal-label">🎯 <span>Boş Zaman Önceliğiniz (İsteğe Bağlı)</span></label>
+          <input type="text" id="goalInput" class="goal-input" placeholder="Örn: Günde 1 saat spor veya kişisel proje" />
         </div>
 
         <button type="button" id="generatePlanBtn" class="btn-primary">
-          <span class="btn-icon">⚡</span><span class="btn-label" data-i18n="gen_plan">Uyku, Çıkış & Enerji Planı Oluştur</span>
+          <span class="btn-icon">⚡</span><span class="btn-label">Uyku, Çıkış & Enerji Planı Oluştur</span>
         </button>
         <div id="shiftAlertBox" class="alert-box" role="alert"><span id="shiftAlertIcon">⚠️</span><span id="shiftAlertMessage"></span></div>
       </div>
@@ -394,10 +417,10 @@
       <div id="planOutput" class="plan-output">
         <div class="summary-banner">
           <div class="summary-banner-top">
-            <h2>🧠 <span data-i18n="plan_title">Haftalık Biyoritim & Geçiş Stratejisi</span></h2>
+            <h2>🧠 <span>Haftalık Biyoritim & Geçiş Stratejisi</span></h2>
             <div class="chip-group">
-              <button type="button" id="exportWeekBtn" class="chip-btn" data-i18n="export_week">📅 Haftayı Takvime Aktar (.ics)</button>
-              <button type="button" id="sharePlanBtn" class="chip-btn" data-i18n="share_plan">📤 Planı Paylaş</button>
+              <button type="button" id="exportWeekBtn" class="chip-btn">📅 Haftayı Takvime Aktar (.ics)</button>
+              <button type="button" id="sharePlanBtn" class="chip-btn">📤 Planı Paylaş</button>
             </div>
           </div>
           <p id="strategySummaryText"></p>
@@ -410,22 +433,22 @@
     <section id="panelMeals" class="tab-panel" role="tabpanel">
       <div class="pantry-box">
         <div class="card-top-row" style="margin-bottom:4px;">
-          <span class="section-label">🧺 <span data-i18n="pantry_title">Kilerim (Evde Mevcut Ürünler)</span></span>
+          <span class="section-label">🧺 <span>Kilerim (Evde Mevcut Ürünler)</span></span>
           <span class="total-badge" id="pantryCountBadge"></span>
         </div>
-        <p class="modal-desc" data-i18n="pantry_desc">"Evde Var" olarak işaretlediğiniz ürünler burada saklanır, alışveriş listesine eklenmez ve yeni menülerde önceliklendirilir.</p>
+        <p class="modal-desc">"Evde Var" olarak işaretlediğiniz ürünler burada saklanır, alışveriş listesine eklenmez ve yeni menülerde önceliklendirilir.</p>
         <div class="pantry-chips" id="pantryChipsList"></div>
       </div>
 
       <div class="card-box">
-        <div class="card-top-row"><label for="mealPrefInput" class="section-label">🍽️ <span data-i18n="meal_label">Haftalık Yemek Programı Oluştur</span></label></div>
-        <textarea id="mealPrefInput" class="main-textarea" style="min-height:90px;" data-i18n-ph="meal_ph" placeholder="Örn: Dolapta tavuk göğsü ve kabak var. Pratik, işe götürülebilir ve bütçe dostu tarifler olsun..."></textarea>
+        <div class="card-top-row"><label for="mealPrefInput" class="section-label">🍽️ <span>Haftalık Yemek Programı Oluştur</span></label></div>
+        <textarea id="mealPrefInput" class="main-textarea" style="min-height:90px;" placeholder="Örn: Dolapta tavuk göğsü ve kabak var. Pratik, işe götürülebilir ve bütçe dostu tarifler olsun..."></textarea>
         <label class="pantry-toggle-row">
           <input type="checkbox" id="prioritizePantryCb" checked class="task-checkbox" style="margin-top:0;" />
-          <span data-i18n="prio_pantry">Kilerimdeki mevcut ürünleri önceliklendirerek tarif öner</span>
+          <span>Kilerimdeki mevcut ürünleri önceliklendirerek tarif öner</span>
         </label>
         <button type="button" id="generateMealsBtn" class="btn-primary">
-          <span class="btn-icon">🥗</span><span class="btn-label" data-i18n="gen_meals">Vardiyama Uygun 7 Günlük Menü Oluştur</span>
+          <span class="btn-icon">🥗</span><span class="btn-label">Vardiyama Uygun 7 Günlük Menü Oluştur</span>
         </button>
         <div id="mealAlertBox" class="alert-box" role="alert"><span id="mealAlertIcon">⚠️</span><span id="mealAlertMessage"></span></div>
       </div>
@@ -433,13 +456,13 @@
       <div id="mealOutput" class="plan-output">
         <div class="summary-banner">
           <div class="summary-banner-top">
-            <h2>🛒 <span data-i18n="ing_title">Haftalık Malzemeler</span></h2>
+            <h2>🛒 <span>Haftalık Malzemeler</span></h2>
             <div class="chip-group">
-              <button type="button" id="regenMealsBtn" class="chip-btn" data-i18n="regen_all">🔄 Tüm Menüyü Yeniden Üret</button>
-              <button type="button" id="sendMissingToShoppingBtn" class="btn-secondary" data-i18n="send_missing">+ Eksikleri Alınacaklara Gönder</button>
+              <button type="button" id="regenMealsBtn" class="chip-btn">🔄 Tüm Menüyü Yeniden Üret</button>
+              <button type="button" id="sendMissingToShoppingBtn" class="btn-secondary">+ Eksikleri Alınacaklara Gönder</button>
             </div>
           </div>
-          <p style="font-size:.79rem;margin-bottom:6px;" data-i18n="ing_hint">Mutfakta zaten olanların yanındaki "Evde Var" kutusunu işaretleyin; sadece eksikler alışveriş listesine aktarılır.</p>
+          <p style="font-size:.79rem;margin-bottom:6px;">Mutfakta zaten olanların yanındaki "Evde Var" kutusunu işaretleyin; sadece eksikler alışveriş listesine aktarılır.</p>
           <div class="ingredients-list" id="mealIngredientsList"></div>
         </div>
         <div class="days-grid" id="mealDaysGrid"></div>
@@ -451,13 +474,13 @@
   <div class="modal-backdrop" id="backupModal">
     <div class="modal-card">
       <div class="card-top-row" style="margin-bottom:0;">
-        <h3 style="font-size:1rem;">💾 <span data-i18n="backup_title">Veri Yedekleme</span></h3>
+        <h3 style="font-size:1rem;">💾 <span>Veri Yedekleme</span></h3>
         <button type="button" id="closeBackupBtn" class="mini-icon-btn" style="font-size:1.1rem;" aria-label="Kapat">✕</button>
       </div>
-      <p class="modal-desc" data-i18n="backup_desc">Notlarınız, vardiya planınız, menünüz, kileriniz ve ayarlarınız bu cihazda saklanır. API anahtarı yedeğe dahil edilmez. Yedek dosyasını indirip saklayabilir veya geri yükleyebilirsiniz.</p>
-      <button type="button" id="exportDataBtn" class="btn-primary" style="margin-top:4px;" data-i18n="export_btn">⬇️ Yedeği İndir (.json)</button>
+      <p class="modal-desc">Notlarınız, vardiya planınız, menünüz, kileriniz ve ayarlarınız bu cihazda saklanır. API anahtarı yedeğe dahil edilmez. Yedek dosyasını indirip saklayabilir veya geri yükleyebilirsiniz.</p>
+      <button type="button" id="exportDataBtn" class="btn-primary" style="margin-top:4px;">⬇️ Yedeği İndir (.json)</button>
       <label class="upload-label" style="justify-content:center;margin-top:2px;">
-        <span data-i18n="import_btn">⬆️ Yedek Dosyası Yükle</span>
+        <span>⬆️ Yedek Dosyası Yükle</span>
         <input type="file" id="importDataInput" accept=".json,application/json" style="display:none;" />
       </label>
     </div>
@@ -467,16 +490,12 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="card-top-row" style="margin-bottom:0;">
-        <h3 style="font-size:1rem;">⚙️ <span data-i18n="set_title">Ayarlar</span></h3>
+        <h3 style="font-size:1rem;">⚙️ <span>Ayarlar</span></h3>
         <button type="button" id="closeSettingsBtn" class="mini-icon-btn" style="font-size:1.1rem;" aria-label="Kapat">✕</button>
       </div>
       <div class="form-grid">
         <div class="form-row">
-          <label for="setLang" data-i18n="set_lang">Dil</label>
-          <select id="setLang" class="manual-select"><option value="tr">Türkçe</option><option value="en">English</option></select>
-        </div>
-        <div class="form-row">
-          <label data-i18n="set_accent">Vurgu rengi</label>
+          <label>Vurgu rengi</label>
           <div class="swatches" id="swatches">
             <button type="button" class="swatch" data-accent="default" style="background:#52735E" aria-label="Sage"></button>
             <button type="button" class="swatch" data-accent="blue" style="background:#3F6FA3" aria-label="Blue"></button>
@@ -486,7 +505,7 @@
         </div>
       </div>
       <div class="form-row">
-        <label for="setModel" data-i18n="set_model">Gemini modeli</label>
+        <label for="setModel">Gemini modeli</label>
         <input type="text" id="setModel" class="manual-input" list="modelList" />
         <datalist id="modelList">
           <option value="gemini-3.5-flash-lite"></option>
@@ -496,27 +515,27 @@
         </datalist>
       </div>
       <div class="form-row">
-        <label for="setProxy" data-i18n="set_proxy">Proxy adresi (isteğe bağlı)</label>
+        <label for="setProxy">Proxy adresi (isteğe bağlı)</label>
         <input type="url" id="setProxy" class="manual-input" placeholder="https://..." />
-        <span class="hint" data-i18n="set_proxy_hint">Doldurursanız istekler API anahtarı olmadan bu adrese gider (anahtar proxy'de saklanır). Proxy, Gemini gövdesini ve X-Gemini-Model başlığını alıp iletmelidir.</span>
+        <span class="hint">Doldurursanız istekler API anahtarı olmadan bu adrese gider (anahtar proxy'de saklanır). Proxy, Gemini gövdesini ve X-Gemini-Model başlığını alıp iletmelidir.</span>
       </div>
-      <p class="modal-desc" data-i18n="set_sec">🔐 Güvenlik: Anahtar bu cihazın tarayıcı deposunda düz metin olarak durur. Google AI Studio / Cloud Console'da anahtarı yalnızca bu sitenin adresiyle (HTTP referrer) sınırlayın ve kota limiti koyun.</p>
+      <p class="modal-desc">🔐 Güvenlik: Anahtar bu cihazın tarayıcı deposunda düz metin olarak durur. Google AI Studio / Cloud Console'da anahtarı yalnızca bu sitenin adresiyle (HTTP referrer) sınırlayın ve kota limiti koyun.</p>
       <div class="form-row">
-        <label for="setHome" data-i18n="set_home">Ev adresi</label>
+        <label for="setHome">Ev adresi</label>
         <input type="text" id="setHome" class="manual-input" />
       </div>
       <div class="form-row">
-        <label for="setWork" data-i18n="set_work">İş yeri</label>
+        <label for="setWork">İş yeri</label>
         <input type="text" id="setWork" class="manual-input" />
       </div>
       <div class="form-grid">
-        <div class="form-row"><label for="setWake" data-i18n="set_wake">Uyanma (vardiyadan kaç dk önce)</label><input type="number" id="setWake" class="manual-input" min="0" max="360" /></div>
-        <div class="form-row"><label for="setSleep" data-i18n="set_sleep">Hedef uyku (saat)</label><input type="number" id="setSleep" class="manual-input" min="3" max="12" step="0.5" /></div>
-        <div class="form-row"><label for="setCalm" data-i18n="set_calm">Çıkış – sakin saat (dk)</label><input type="number" id="setCalm" class="manual-input" min="0" max="240" /></div>
-        <div class="form-row"><label for="setBusy" data-i18n="set_busy">Çıkış – yoğun saat (dk)</label><input type="number" id="setBusy" class="manual-input" min="0" max="240" /></div>
-        <div class="form-row"><label for="setRest" data-i18n="set_rest">Vardiyalar arası min. dinlenme (saat)</label><input type="number" id="setRest" class="manual-input" min="0" max="24" step="0.5" /></div>
+        <div class="form-row"><label for="setWake">Uyanma (vardiyadan kaç dk önce)</label><input type="number" id="setWake" class="manual-input" min="0" max="360" /></div>
+        <div class="form-row"><label for="setSleep">Hedef uyku (saat)</label><input type="number" id="setSleep" class="manual-input" min="3" max="12" step="0.5" /></div>
+        <div class="form-row"><label for="setCalm">Çıkış – sakin saat (dk)</label><input type="number" id="setCalm" class="manual-input" min="0" max="240" /></div>
+        <div class="form-row"><label for="setBusy">Çıkış – yoğun saat (dk)</label><input type="number" id="setBusy" class="manual-input" min="0" max="240" /></div>
+        <div class="form-row"><label for="setRest">Vardiyalar arası min. dinlenme (saat)</label><input type="number" id="setRest" class="manual-input" min="0" max="24" step="0.5" /></div>
       </div>
-      <button type="button" id="saveSettingsBtn" class="btn-primary" data-i18n="save">Kaydet</button>
+      <button type="button" id="saveSettingsBtn" class="btn-primary">Kaydet</button>
     </div>
   </div>
 
@@ -553,11 +572,33 @@
       settings: "ai_ayarlar_v1",
       ui: "ai_ui_durumu_v1",
       backup: "ai_son_yedek_v1",
-      shiftSel: "ai_vardiya_secim_v1"
+      shiftSel: "ai_vardiya_secim_v1",
+      recipes: "ai_tarifler_v1"
     };
 
     function safeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
-    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    let saveWarned = false;
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); return true; }
+      catch {
+        if (!saveWarned) { saveWarned = true; setTimeout(() => toast(t("save_fail")), 0); }
+        return false;
+      }
+    }
+    // Kayıtları toplu ve gecikmeli yaz; uygulama arka plana geçerken hemen yaz.
+    const pendingSaves = new Map();
+    let saveTimer = null;
+    function queueSave(key, getVal) { pendingSaves.set(key, getVal); clearTimeout(saveTimer); saveTimer = setTimeout(flushSaves, 250); }
+    function flushSaves() {
+      clearTimeout(saveTimer); saveTimer = null;
+      pendingSaves.forEach((get, k) => safeSet(k, JSON.stringify(get())));
+      pendingSaves.clear();
+      updateBackupBanner();
+    }
+    window.addEventListener("pagehide", flushSaves);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSaves(); });
+    let refreshQueued = false;
+    function scheduleRefresh() { if (refreshQueued) return; refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; refreshToday(); }); }
     function safeRemove(k) { try { localStorage.removeItem(k); } catch {} }
     function readJson(k, fb) { try { const v = JSON.parse(safeGet(k)); return v ?? fb; } catch { return fb; } }
 
@@ -566,20 +607,19 @@
 
     // ------------------------------------------------------------------ AYARLAR
     const DEFAULTS = {
-      lang: "tr", model: "gemini-3.5-flash-lite", proxy: "",
+      model: "gemini-3.5-flash-lite", proxy: "",
       home: "Hurma Mahallesi 241. Sokak Konyaaltı Antalya", work: "Antalya Havalimanı",
       wakeBefore: 90, departCalm: 45, departBusy: 60, sleepHours: 7.5, minRest: 11, accent: "default"
     };
     let S = { ...DEFAULTS, ...readJson(KEYS.settings, {}) };
-    let UI = { hideCompleted: false, backupSnoozeUntil: 0, ...readJson(KEYS.ui, {}) };
+    let UI = { hideCompleted: false, backupSnoozeUntil: 0, portions: 1, ...readJson(KEYS.ui, {}) };
     const saveSettings = () => safeSet(KEYS.settings, JSON.stringify(S));
     const saveUI = () => safeSet(KEYS.ui, JSON.stringify(UI));
-    const loc = () => (S.lang === "en" ? "en-US" : "tr-TR");
+    const loc = () => "tr-TR";
     const clampNum = (v, min, max, fb) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb; };
 
     // ------------------------------------------------------------------ i18n
-    const I18N = {
-      tr: {
+    const T = {
         ok: "Tamam", cancel: "İptal", undo: "Geri al",
         theme_day: "Gündüz", theme_night: "Gece",
         api_needed: "API anahtarı gerekli", api_ready: "API anahtarı hazır", api_show: "Anahtarı Göster", api_hide: "Gizle",
@@ -628,122 +668,28 @@
         err_bad: "Geçersiz istek: {m}", err_empty: "AI yanıt üretemedi (içerik filtrelenmiş olabilir).",
         err_json: "AI yanıtı okunamadı, tekrar deneyin.", err_generic: "Bir hata oluştu.",
         settings_saved: "Ayarlar kaydedildi.",
+        recipe_btn: "📖 Tarif", recipe_hide: "📖 Tarifi gizle", recipe_loading: "Tarif hazırlanıyor...", recipe_retry: "Tekrar dene",
+        portion_1: "1 kişi", portion_2: "2 kişi", portion_hint: "Pişme süresi ve ısı aynı kalır; baharatı tadına göre ayarlayın.",
+        sub_ing: "Malzemeler", sub_steps: "Yapılışı", recipe_min: "{n} dk",
+        recipe_shop: "🛒 Eksikleri listeye ekle ({n})", recipe_all_home: "✓ Tüm malzemeler evde", recipe_regen: "🔄 Tarifi yenile", recipe_yt: "▶ YouTube'da ara",
+        recipe_added: "{n} malzeme alışveriş listesine eklendi.", recipe_already: "Eksik malzemeler zaten listede.", recipe_bad: "Tarif okunamadı, tekrar deneyin.",
+        slot_1: "1. öğün / kahvaltı", slot_2: "2. öğün / ana yemek", slot_3: "ara öğün / atıştırma",
+        save_fail: "Kayıt başarısız: depolama dolu olabilir. Yedek alın.",
+        update_ready: "Yeni sürüm hazır.", reload: "Yenile",
         overlap_warn: "⛔ Bu vardiya önceki günün vardiyasıyla çakışıyor. Seçimleri kontrol edin.",
         route_rule: "📍 <strong>Rota & Zaman Kuralı:</strong> {h} ↔ {w} • Vardiyadan <strong>{a} dk önce uyanma</strong>, sakin saatlerde <strong>{c} dk</strong> / yoğun saatlerde (07:30-09:30, 16:00-19:30) <strong>{b} dk</strong> önce evden çıkış.",
         ev_wake: "Uyan", ev_depart: "Evden çık → {p}", ev_shift: "Vardiya", ics_none: "Takvime eklenecek yaklaşan vardiya yok.",
         out_lang: "Türkçe", clip_title: "Kopyalamak için metni seçin",
         off_btn: "OFF", custom_btn: "✎ Diğer", custom_prompt: "Vardiya saatini yazın (başlangıç-bitiş, örn. 07:00-15:30)", custom_bad: "Geçersiz saat. Örnek: 07:00-15:30",
-        shift_none: "En az bir gün için vardiya seçin.", plan_ready_noai: "Plan hazır. AI önerileri alınamadı: {m}", plan_ready_nokey: "Plan hazır. AI önerileri için API anahtarı girin."
-      },
-      en: {
-        ok: "OK", cancel: "Cancel", undo: "Undo",
-        theme_day: "Day", theme_night: "Night",
-        api_needed: "API key required", api_ready: "API key ready", api_show: "Show key", api_hide: "Hide",
-        err_no_key: "Please enter your Gemini API key and press Save first.",
-        key_empty: "Please enter a valid API key.", key_saved: "API key saved.",
-        note_empty: "Please write a note to analyze.", note_none: "No items could be extracted.", cards_made: "{n} cards created!",
-        busy_analyze: "Analyzing...", busy_plan: "Building plan...", busy_meals: "Preparing menu...", busy_day: "Replacing...",
-        shift_empty: "Please enter your shift hours or upload a schedule photo.",
-        plan_ready: "Weekly shift plan is ready!", plan_none: "Couldn't extract shifts. Write them more clearly or upload a clearer photo.",
-        meals_ready: "7-day menu and ingredient list are ready!", day_replaced: "{d} menu replaced.",
-        copied: "Copied to clipboard!", mic_err: "Couldn't start the microphone.",
-        empty_tasks: "No tasks.", empty_shopping: "Nothing to buy.", empty_reminders: "No reminders.",
-        g_overdue: "Overdue", g_today: "Today", g_tomorrow: "Tomorrow", g_week: "This week", g_later: "Later", g_nodate: "No date", g_done: "Done",
-        shop_produce: "🥬 Produce", shop_butcher: "🥩 Meat & Deli", shop_dairy: "🥛 Dairy & Eggs", shop_bakery: "🍞 Bakery", shop_market: "🛒 Groceries", shop_cleaning: "🧼 Cleaning", shop_other: "📦 Other",
-        repeat_created: "Recurring item recreated for {d}.",
-        c_conflict: "Conflicts with shift ({r})", c_prep: "Getting ready / commute time", c_sleep: "Falls in your sleep window", c_return: "Commuting home from shift", c_free: "Free",
-        card_cal: "📅 Calendar ({d})", card_cal_none: "📅 Calendar & Alarm", edit_title: "Edit card text", edit: "Edit", del: "Delete", urgent: "URGENT",
-        deleted: "Card deleted.", cleared_all: "All cards deleted.", cleared_done: "{n} completed cards cleared.", confirm_clear_all: "Delete all cards?",
-        hide_done: "Hide completed", show_done: "Show completed",
-        sh_tasks: "📌 TO DO:", sh_shop: "🛒 TO BUY:", sh_rem: "⏰ REMINDERS:", sh_strategy: "🧠 STRATEGY:",
-        prev_day: "previous day", next_day: "next day", day_off: "OFF", day_leave: "On leave",
-        blk_commute: "⏰ Wake up & Leave home", blk_sleep: "😴 Sleep window", blk_focus: "⚡ Focus & Personal time", blk_nut: "☕ Caffeine cutoff & Meals", blk_trans: "🔄 Transition note",
-        commute_line: "Wake {w} → Leave home {d} ({m} min, {tr} traffic) → Shift {s}", traffic_calm: "calm", traffic_busy: "busy",
-        sleep_line: "{a} – {b} (~{h} h)",
-        rest_warn: "⚠️ Starts only {h} h after the previous shift (at least {m} h recommended). About {s} h left for sleep.",
-        add_day_cal: "📅 Add This Day to Calendar",
-        ts_none: "No shift plan yet", ts_stale: "Plan doesn't cover today — regenerate it", ts_off: "{d}: No work today",
-        ts_shift: "{d}: {s} • Wake {w} • Leave {c}",
-        tm_none: "No meal plan yet", tm_stale: "Menu doesn't cover today — regenerate it",
-        task_none: "No pending tasks", task_urgent: " ({n} urgent)", task_overdue: " • {n} overdue", task_sum: "{n} tasks{u}{o} • First: {f}",
-        go_work: "Go to Work (Traffic)", go_home: "Back Home (Traffic)", dep_at: "leave {t}",
-        backup_banner_never: "Your data lives only on this device — you haven't made a backup yet.", backup_banner_old: "Last backup was {d} days ago.",
-        backup_done: "Backup downloaded.", backup_restored: "Backup restored successfully!", backup_bad: "Invalid backup file.",
-        ing_all_home: "All ingredients are already marked 'At home'!", ing_sent: "{n} missing ingredients added to the shopping list!",
-        have_home: "At home", pantry_count: "{n} items",
-        pantry_empty: "No pantry items yet. Items you tick as \"At home\" collect here.",
-        pantry_chip_title: "Remove from pantry (used up)", pantry_removed: "{n} removed from pantry.",
-        replace_day: "🔄 Replace this day",
-        meal_b1: "🍳 Meal 1 / Breakfast", meal_b2: "🍲 Meal 2 / Main dish", meal_b3: "🥗 Snack / Late-night bite",
-        meal_pref_default: "Balanced, practical and tasty home cooking.",
-        err_key: "API key is invalid or restricted. Check the key and its referrer restriction.",
-        err_model: "Model not found ({m}). Enter a valid model name in Settings.",
-        err_quota: "Rate limit reached. Wait a moment and try again.",
-        err_server: "The server is busy. Try again shortly.",
-        err_net: "Couldn't connect. Check your internet.", err_timeout: "The request timed out.",
-        err_bad: "Invalid request: {m}", err_empty: "The AI returned no answer (content may have been filtered).",
-        err_json: "Couldn't read the AI response, try again.", err_generic: "Something went wrong.",
-        settings_saved: "Settings saved.",
-        overlap_warn: "⛔ This shift overlaps the previous day's shift. Check your selections.",
-        route_rule: "📍 <strong>Route & Timing rule:</strong> {h} ↔ {w} • Wake <strong>{a} min before</strong> the shift, leave home <strong>{c} min</strong> before in calm hours / <strong>{b} min</strong> before in busy hours (07:30-09:30, 16:00-19:30).",
-        ev_wake: "Wake up", ev_depart: "Leave home → {p}", ev_shift: "Shift", ics_none: "No upcoming shifts to add to the calendar.",
-        out_lang: "English", clip_title: "Select the text to copy",
-        off_btn: "OFF", custom_btn: "✎ Other", custom_prompt: "Enter the shift time (start-end, e.g. 07:00-15:30)", custom_bad: "Invalid time. Example: 07:00-15:30",
-        shift_none: "Select a shift for at least one day.", plan_ready_noai: "Plan ready. Couldn't get AI tips: {m}", plan_ready_nokey: "Plan ready. Enter an API key for AI tips.",
-        shift_hint: "Pick your shift for each day. Unselected days count as OFF.",
-        // static UI
-        ttl_backup: "Data backup", backup_btn: "Backup", ttl_settings: "Settings", ttl_theme: "Day / Night mode",
-        api_ph: "Paste your Gemini API key (AIza...)", save: "Save", delete: "Delete", backup_now: "Back up",
-        today_title: "Today", lbl_shift: "Shift & Departure", lbl_meal: "Today's Menu", lbl_tasks: "Pending Tasks",
-        tab_notes: "Notes & Tasks", tab_shift: "Shift", tab_meals: "Meals",
-        note_label: "Write or dictate your note", voice_btn: "Dictate", clear_btn: "Clear",
-        note_ph: "e.g. Dentist on Thursday at 14:00, don't miss it. Buy milk and coffee this evening...",
-        analyze_btn: "Organize with AI & Check Shifts",
-        cat_task: "📌 Task", cat_shop: "🛒 To buy", cat_rem: "⏰ Reminder", manual_ph: "Quick add item...",
-        repeat_none: "No repeat", repeat_daily: "Every day", repeat_weekly: "Every week", repeat_monthly: "Every month",
-        add_btn: "+ Add", cards_title: "Your cards", clear_done_btn: "Clear completed", share_cards_btn: "📤 Share", clear_all_btn: "Delete all",
-        col_tasks: "To-do", col_shop: "Shopping / Needs", col_rem: "Reminders & Notes",
-        shift_label: "Your shift schedule",
-        goal_label: "Free-time priority (optional)", goal_ph: "e.g. 1 hour of exercise or a side project",
-        week_label: "Which week?", week_this: "This week", week_next: "Next week",
-        gen_plan: "Build Sleep, Departure & Energy Plan", plan_title: "Weekly Biorhythm & Transition Strategy",
-        export_week: "📅 Export Week to Calendar (.ics)", share_plan: "📤 Share Plan",
-        pantry_title: "My Pantry (items at home)",
-        pantry_desc: "Items you mark as \"At home\" are stored here, left out of the shopping list and prioritized in new menus.",
-        meal_label: "Create Weekly Meal Plan", meal_ph: "e.g. I have chicken breast and zucchini. Practical, packable, budget-friendly recipes please...",
-        prio_pantry: "Prioritize pantry items when suggesting recipes", gen_meals: "Create 7-Day Menu for My Shifts",
-        ing_title: "Weekly ingredients", regen_all: "🔄 Regenerate Whole Menu", send_missing: "+ Send Missing to Shopping",
-        ing_hint: "Tick \"At home\" next to what you already have; only the missing items go to the shopping list.",
-        backup_title: "Data backup",
-        backup_desc: "Your notes, shift plan, menu, pantry and settings live on this device. The API key is not included in backups. You can download the file and restore it later.",
-        export_btn: "⬇️ Download backup (.json)", import_btn: "⬆️ Upload backup file",
-        set_title: "Settings", set_lang: "Language", set_accent: "Accent color", set_model: "Gemini model",
-        set_proxy: "Proxy URL (optional)",
-        set_proxy_hint: "If set, requests go to this URL without the API key (the key stays on the proxy). The proxy must forward the Gemini body and the X-Gemini-Model header.",
-        set_sec: "🔐 Security: the key sits in this browser's storage as plain text. In Google AI Studio / Cloud Console restrict the key to this site's address (HTTP referrer) and set a quota limit.",
-        set_home: "Home address", set_work: "Workplace", set_wake: "Wake up (min before shift)", set_sleep: "Target sleep (hours)",
-        set_calm: "Leave home – calm hours (min)", set_busy: "Leave home – busy hours (min)", set_rest: "Min. rest between shifts (hours)"
-      }
+        shift_none: "En az bir gün için vardiya seçin.", plan_ready_noai: "Plan hazır. AI önerileri alınamadı: {m}", plan_ready_nokey: "Plan hazır. AI önerileri için API anahtarı girin.",
+        voice_btn: "Sesle Yaz",
+        repeat_daily: "Her gün", repeat_weekly: "Her hafta", repeat_monthly: "Her ay"
     };
-
-    function captureTr() {
-      document.querySelectorAll("[data-i18n]").forEach((el) => { I18N.tr[el.dataset.i18n] = el.textContent; });
-      document.querySelectorAll("[data-i18n-ph]").forEach((el) => { I18N.tr[el.dataset.i18nPh] = el.getAttribute("placeholder"); });
-      document.querySelectorAll("[data-i18n-title]").forEach((el) => { I18N.tr[el.dataset.i18nTitle] = el.getAttribute("title"); });
-    }
     function t(key, params) {
-      const dict = I18N[S.lang] || I18N.tr;
-      let s = dict[key] ?? I18N.tr[key] ?? key;
+      let s = T[key] ?? key;
       if (params) s = s.replace(/\{(\w+)\}/g, (m, k) => (params[k] !== undefined ? params[k] : m));
       return s;
     }
-    function applyI18n() {
-      document.documentElement.lang = S.lang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-      document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
-      document.querySelectorAll("[data-i18n-title]").forEach((el) => { const v = t(el.dataset.i18nTitle); el.setAttribute("title", v); el.setAttribute("aria-label", v); });
-    }
-    captureTr();
 
     const esc = (str) => String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -798,20 +744,20 @@
     }
     const hideAlert = (kind) => { ALERTS[kind].box.className = "alert-box"; };
 
-    function toast(msg, undoFn) {
+    function toast(msg, action, label, ms) {
       const host = $("toastHost");
       const el = mk("div", "toast");
       el.appendChild(mk("span", "", msg));
       let timer;
       const remove = () => { clearTimeout(timer); el.remove(); };
-      if (undoFn) {
-        const b = mk("button", "", t("undo"));
+      if (action) {
+        const b = mk("button", "", label || t("undo"));
         b.type = "button";
-        b.addEventListener("click", () => { undoFn(); remove(); });
+        b.addEventListener("click", () => { action(); remove(); });
         el.appendChild(b);
       }
       host.appendChild(el);
-      timer = setTimeout(remove, undoFn ? 7000 : 3200);
+      timer = setTimeout(remove, ms || (action ? 7000 : 3200));
     }
 
     const dialogModal = $("dialogModal"), dlgTitle = $("dlgTitle"), dlgMsg = $("dlgMsg"), dlgInput = $("dlgInput"), dlgOk = $("dlgOk"), dlgCancel = $("dlgCancel");
@@ -967,10 +913,10 @@
     async function withBusy(btn, busyKey, fn) {
       if (btn.disabled) return;
       const icon = btn.querySelector(".btn-icon"), label = btn.querySelector(".btn-label");
-      const prevIcon = icon.textContent;
+      const prevIcon = icon.textContent, prevLabel = label.textContent;
       btn.disabled = true; icon.innerHTML = '<span class="spinner"></span>'; label.textContent = t(busyKey);
       try { return await fn(); }
-      finally { btn.disabled = false; icon.textContent = prevIcon; label.textContent = t(label.dataset.i18n); }
+      finally { btn.disabled = false; icon.textContent = prevIcon; label.textContent = prevLabel; }
     }
     const errMsg = (e) => (e instanceof AppError ? e.message : (e && e.message) || t("err_generic"));
 
@@ -978,6 +924,7 @@
     let cards = [];
     let plan = null;       // { weekStart, generalAdvice, days:[...] }
     let computed = [];     // plan'dan JS ile hesaplanmış günler
+    let shiftList = [];    // yalnızca vardiyalı günler (bir kez hesaplanır)
     let mealPlan = null;
     let pantryItems = [];
 
@@ -1002,7 +949,7 @@
     }
 
     function computePlan() {
-      computed = [];
+      computed = []; shiftList = [];
       if (!plan || !Array.isArray(plan.days)) return;
       let prev = null;
       plan.days.slice().sort((a, b) => (a.date < b.date ? -1 : 1)).forEach((day) => {
@@ -1022,9 +969,10 @@
         }
         computed.push(c);
       });
+      shiftList = computed.filter((c) => c.shift);
     }
 
-    const savePlan = () => safeSet(KEYS.plan, JSON.stringify(plan));
+    const savePlan = () => queueSave(KEYS.plan, () => plan);
 
     // ------------------------------------------------------------------ TAKVİM (.ics)
     const icsEscape = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
@@ -1081,7 +1029,7 @@
       return { id: c.id || makeId(), category, text: String(c.text || ""), urgent: !!c.urgent, eventDate: sanitizeEventDate(c.eventDate), repeat: ["daily", "weekly", "monthly"].includes(c.repeat) ? c.repeat : "none", completed: !!c.completed, createdAt: c.createdAt || Date.now() };
     }
     function loadCards() { const arr = readJson(KEYS.cards, []); cards = (Array.isArray(arr) ? arr : []).map(migrateCard).filter(Boolean); }
-    function saveCards() { safeSet(KEYS.cards, JSON.stringify(cards)); refreshToday(); updateBackupBanner(); }
+    function saveCards() { queueSave(KEYS.cards, () => cards); scheduleRefresh(); }
     function makeCard(o) {
       return { id: makeId(), category: o.category, text: o.text, urgent: !!o.urgent, eventDate: sanitizeEventDate(o.eventDate), repeat: o.repeat || "none", completed: false, createdAt: Date.now() };
     }
@@ -1098,7 +1046,7 @@
       if (isNaN(a)) return null;
       const b = new Date(a.getTime() + 60 * 60000);
       const ov = (s, e) => a < e && b > s;
-      const shifts = computed.filter((c) => c.shift);
+      const shifts = shiftList;
       for (const c of shifts) if (ov(c.depart, c.end)) return { status: "conflict", note: t("c_conflict", { r: `${fmtHM(c.start)}–${fmtHM(c.end)}` }) };
       for (const c of shifts) {
         if (ov(c.wake, c.depart)) return { status: "near", note: t("c_prep") };
@@ -1165,10 +1113,10 @@
 
     function buildCard(card, cat) {
       const el = mk("article", `item-card${card.completed ? " completed" : ""}${card.urgent ? " urgent" : ""}`);
+      el.dataset.id = card.id;
       const main = mk("div", "card-main-row");
       const cb = mk("input", "task-checkbox");
-      cb.type = "checkbox"; cb.checked = card.completed; cb.setAttribute("aria-label", card.text);
-      cb.addEventListener("change", () => toggleComplete(card.id));
+      cb.type = "checkbox"; cb.checked = card.completed; cb.dataset.act = "toggle"; cb.setAttribute("aria-label", card.text);
       main.appendChild(cb);
 
       const content = mk("div", "card-content");
@@ -1186,27 +1134,41 @@
       if (cat !== "shopping" || card.eventDate) {
         const label = formatShortDate(card.eventDate);
         const calBtn = mk("button", "calendar-add-btn", label ? t("card_cal", { d: label }) : t("card_cal_none"));
-        calBtn.type = "button";
-        calBtn.addEventListener("click", () => cardIcs(card));
+        calBtn.type = "button"; calBtn.dataset.act = "cal";
         footer.appendChild(calBtn);
       }
       const grp = mk("div", "mini-icon-group");
-      const editBtn = mk("button", "mini-icon-btn", "✏️"); editBtn.type = "button"; editBtn.title = t("edit"); editBtn.setAttribute("aria-label", t("edit"));
-      editBtn.addEventListener("click", async () => {
-        const v = await askText(t("edit_title"), card.text);
-        if (v && v.trim()) { cards = cards.map((c) => (c.id === card.id ? { ...c, text: v.trim() } : c)); saveCards(); renderCards(); }
-      });
-      const delBtn = mk("button", "mini-icon-btn", "🗑"); delBtn.type = "button"; delBtn.title = t("del"); delBtn.setAttribute("aria-label", t("del"));
-      delBtn.addEventListener("click", () => {
-        const snap = cards.slice();
-        cards = cards.filter((c) => c.id !== card.id);
-        saveCards(); renderCards();
-        toast(t("deleted"), () => { cards = snap; saveCards(); renderCards(); });
-      });
+      const editBtn = mk("button", "mini-icon-btn", "✏️"); editBtn.type = "button"; editBtn.dataset.act = "edit"; editBtn.title = t("edit"); editBtn.setAttribute("aria-label", t("edit"));
+      const delBtn = mk("button", "mini-icon-btn", "🗑"); delBtn.type = "button"; delBtn.dataset.act = "del"; delBtn.title = t("del"); delBtn.setAttribute("aria-label", t("del"));
       grp.appendChild(editBtn); grp.appendChild(delBtn); footer.appendChild(grp);
       el.appendChild(footer);
       return el;
     }
+
+    async function editCard(card) {
+      const v = await askText(t("edit_title"), card.text);
+      if (v && v.trim()) { cards = cards.map((c) => (c.id === card.id ? { ...c, text: v.trim() } : c)); saveCards(); renderCards(); }
+    }
+    function deleteCard(id) {
+      const snap = cards.slice();
+      cards = cards.filter((c) => c.id !== id);
+      saveCards(); renderCards();
+      toast(t("deleted"), () => { cards = snap; saveCards(); renderCards(); });
+    }
+    const cardsGrid = document.querySelector(".categories-grid");
+    cardsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const card = cards.find((c) => c.id === btn.closest(".item-card")?.dataset.id);
+      if (!card) return;
+      if (btn.dataset.act === "cal") cardIcs(card);
+      else if (btn.dataset.act === "edit") editCard(card);
+      else if (btn.dataset.act === "del") deleteCard(card.id);
+    });
+    cardsGrid.addEventListener("change", (e) => {
+      const cb = e.target.closest('input[data-act="toggle"]');
+      if (cb) toggleComplete(cb.closest(".item-card").dataset.id);
+    });
 
     const lists = { tasks: $("list-tasks"), shopping: $("list-shopping"), reminders: $("list-reminders") };
     const counts = { tasks: $("count-tasks"), shopping: $("count-shopping"), reminders: $("count-reminders") };
@@ -1334,7 +1296,7 @@
     // ------------------------------------------------------------------ VARDİYA SEKMESİ
     const PRESET_SHIFTS = ["06:00-14:30", "08:30-17:00", "14:00-01:00", "16:30-01:00", "00:30-09:00", "04:00-11:30"];
     let shiftSel = (() => { const v = readJson(KEYS.shiftSel, {}); return v && typeof v === "object" ? v : {}; })();
-    const saveShiftSel = () => { safeSet(KEYS.shiftSel, JSON.stringify(shiftSel)); updateBackupBanner(); };
+    const saveShiftSel = () => queueSave(KEYS.shiftSel, () => shiftSel);
     const SHIFT_RE = /^\s*(\d{1,2})[:.](\d{2})\s*[-–—\/]\s*(\d{1,2})[:.](\d{2})\s*$/;
     function normShift(str) {
       const m = String(str || "").match(SHIFT_RE);
@@ -1353,35 +1315,34 @@
       for (let wd = 1; wd <= 7; wd++) {
         const date = addDaysKey(ws, wd - 1);
         const cur = shiftSel[wd];
-        const setSel = (v) => { if (v === null) delete shiftSel[wd]; else shiftSel[wd] = v; saveShiftSel(); renderShiftGrid(); };
         const row = mk("div", "shift-row");
         row.appendChild(mk("div", "shift-day", fmtDay(date, { weekday: "long", day: "numeric", month: "short" })));
         const chips = mk("div", "chip-group");
-        PRESET_SHIFTS.forEach((pv) => {
-          const b = mk("button", `chip-btn${cur === pv ? " active" : ""}`, shiftLabel(pv));
-          b.type = "button";
-          b.addEventListener("click", () => setSel(cur === pv ? null : pv));
-          chips.appendChild(b);
-        });
-        const off = mk("button", `chip-btn off${cur === "off" ? " active" : ""}`, t("off_btn"));
-        off.type = "button";
-        off.addEventListener("click", () => setSel(cur === "off" ? null : "off"));
-        chips.appendChild(off);
+        const addChip = (cls, text, val) => { const b = mk("button", cls, text); b.type = "button"; b.dataset.wd = wd; b.dataset.val = val; chips.appendChild(b); };
+        PRESET_SHIFTS.forEach((pv) => addChip(`chip-btn${cur === pv ? " active" : ""}`, shiftLabel(pv), pv));
+        addChip(`chip-btn off${cur === "off" ? " active" : ""}`, t("off_btn"), "off");
         const isCustom = !!cur && cur !== "off" && !PRESET_SHIFTS.includes(cur);
-        const cb = mk("button", `chip-btn${isCustom ? " active" : ""}`, isCustom ? `✎ ${shiftLabel(cur)}` : t("custom_btn"));
-        cb.type = "button";
-        cb.addEventListener("click", async () => {
-          const v = await askText(t("custom_prompt"), isCustom ? cur : "");
-          if (v === null) return;
-          const n = normShift(v);
-          if (!n) return toast(t("custom_bad"));
-          setSel(n);
-        });
-        chips.appendChild(cb);
+        addChip(`chip-btn${isCustom ? " active" : ""}`, isCustom ? `✎ ${shiftLabel(cur)}` : t("custom_btn"), "custom");
         row.appendChild(chips);
         grid.appendChild(row);
       }
     }
+    $("shiftGrid").addEventListener("click", async (e) => {
+      const b = e.target.closest("button[data-wd]");
+      if (!b) return;
+      const wd = Number(b.dataset.wd), cur = shiftSel[wd];
+      let val = b.dataset.val;
+      if (val === "custom") {
+        const isCustom = !!cur && cur !== "off" && !PRESET_SHIFTS.includes(cur);
+        const v = await askText(t("custom_prompt"), isCustom ? cur : "");
+        if (v === null) return;
+        const n = normShift(v);
+        if (!n) return toast(t("custom_bad"));
+        val = n;
+      }
+      if (cur === val) delete shiftSel[wd]; else shiftSel[wd] = val;
+      saveShiftSel(); renderShiftGrid();
+    });
     $("weekSelect").addEventListener("change", renderShiftGrid);
 
     function renderRouteBanner() {
@@ -1493,8 +1454,8 @@
     };
     const isInPantry = (name) => pantryItems.some((p) => TOKEN_MATCH(p, name));
     function loadPantry() { const a = readJson(KEYS.pantry, []); pantryItems = Array.isArray(a) ? a.filter((x) => typeof x === "string") : []; }
-    const savePantry = () => { safeSet(KEYS.pantry, JSON.stringify(pantryItems)); updateBackupBanner(); };
-    const saveMeals = () => { safeSet(KEYS.meals, JSON.stringify(mealPlan)); updateBackupBanner(); };
+    const savePantry = () => queueSave(KEYS.pantry, () => pantryItems);
+    const saveMeals = () => queueSave(KEYS.meals, () => mealPlan);
 
     function renderPantry() {
       $("pantryCountBadge").textContent = t("pantry_count", { n: pantryItems.length });
@@ -1524,7 +1485,7 @@
     }
     function fmtAmount(a, unit) {
       if (!(a > 0)) return "";
-      const r = (n) => String(Math.round(n * 10) / 10).replace(".", S.lang === "en" ? "." : ",");
+      const r = (n) => String(Math.round(n * 10) / 10).replace(".", ",");
       if (unit === "g" && a >= 1000) return `${r(a / 1000)} kg`;
       if (unit === "ml" && a >= 1000) return `${r(a / 1000)} l`;
       return `${r(a)}${unit ? " " + unit : ""}`;
@@ -1566,12 +1527,25 @@
       mealPlan.days.forEach((d, i) => {
         const date = addDaysKey(mealPlan.startDate, i);
         const card = mk("article", "day-card");
-        card.innerHTML =
-          `<div class="day-top"><span class="day-name">${esc(fmtDay(date, { weekday: "long", day: "numeric", month: "short" }))}</span><span class="shift-tag">${esc(d.shiftContext || "")}</span></div>` +
-          `<div class="block-list">${block("focus", "meal_b1", d.meal1 || "")}${block("nutrition", "meal_b2", d.meal2 || "")}${block("sleep", "meal_b3", d.snack || "")}</div>`;
+        card.innerHTML = `<div class="day-top"><span class="day-name">${esc(fmtDay(date, { weekday: "long", day: "numeric", month: "short" }))}</span><span class="shift-tag">${esc(d.shiftContext || "")}</span></div>`;
+        const list = mk("div", "block-list");
+        MEAL_SLOTS.forEach(([slot, labelKey, cls]) => {
+          const text = d[slot] || "";
+          const wrap = mk("div", "meal-slot");
+          wrap.innerHTML = block(cls, labelKey, text);
+          if (text) {
+            const open = openRecipes.has(`${i}:${slot}`);
+            const acts = mk("div", "slot-actions");
+            const rb = mk("button", `chip-btn${open ? " active" : ""}`, open ? t("recipe_hide") : t("recipe_btn"));
+            rb.type = "button"; rb.dataset.act = "recipe"; rb.dataset.i = i; rb.dataset.slot = slot;
+            acts.appendChild(rb); wrap.appendChild(acts);
+            if (open) wrap.appendChild(buildRecipePanel(i, slot, text));
+          }
+          list.appendChild(wrap);
+        });
+        card.appendChild(list);
         const footer = mk("div", "card-footer-actions");
-        const b = mk("button", "calendar-add-btn", t("replace_day")); b.type = "button";
-        b.addEventListener("click", () => replaceDay(i, b));
+        const b = mk("button", "calendar-add-btn", t("replace_day")); b.type = "button"; b.dataset.act = "replace"; b.dataset.i = i;
         footer.appendChild(b); card.appendChild(footer); grid.appendChild(card);
       });
       $("mealOutput").classList.add("visible");
@@ -1617,6 +1591,7 @@
           const parsed = await callGemini({ system, parts: [{ text: mealPrefs() }], schema, temperature: 0.4 });
           if (!Array.isArray(parsed.days) || !parsed.days.length) throw new AppError(t("err_empty"));
           mealPlan = { version: 2, startDate: start, days: parsed.days.slice(0, 7), createdAt: Date.now() };
+          openRecipes.clear();
           saveMeals(); renderMeals();
           showAlert("meal", t("meals_ready"), "success");
         } catch (e) { showAlert("meal", errMsg(e), "error"); }
@@ -1636,10 +1611,182 @@
           `Haftanın diğer günlerindeki şu yemekleri TEKRAR ETME: ${others}. Mevcut (değiştirilecek) menü: ${mealPlan.days[i].meal1} | ${mealPlan.days[i].meal2}; bundan farklı olsun. ${mealRules()}`;
         const schema = { type: "OBJECT", properties: daySchemaProps, required: dayRequired };
         const nd = await callGemini({ system, parts: [{ text: mealPrefs() }], schema, temperature: 0.6 });
-        mealPlan.days[i] = nd; saveMeals(); renderMeals();
+        mealPlan.days[i] = nd; [...openRecipes].forEach((k) => { if (k.startsWith(`${i}:`)) openRecipes.delete(k); }); saveMeals(); renderMeals();
         showAlert("meal", t("day_replaced", { d: fmtDay(date) }), "success");
       } catch (e) { showAlert("meal", errMsg(e), "error"); btn.disabled = false; btn.textContent = prevText; }
     }
+
+    // ------------------------------------------------------------------ TARİFLER
+    const MEAL_SLOTS = [["meal1", "meal_b1", "focus"], ["meal2", "meal_b2", "nutrition"], ["snack", "meal_b3", "sleep"]];
+    const SLOT_LABEL = { meal1: "slot_1", meal2: "slot_2", snack: "slot_3" };
+    const RECIPE_MAX = 40;
+    let recipes = (() => {
+      const v = readJson(KEYS.recipes, null);
+      return v && Array.isArray(v.order) && v.items && typeof v.items === "object" ? v : { order: [], items: {} };
+    })();
+    const saveRecipes = () => queueSave(KEYS.recipes, () => recipes);
+    const openRecipes = new Set();          // "gün:öğün" anahtarları
+    const recipeState = new Map();          // tarif anahtarı -> {loading} | {error}
+    const recipeKey = (txt) => normName(txt);
+    const portions = () => (UI.portions === 2 ? 2 : 1);
+    const STAPLES = new Set(["tuz", "su", "karabiber", "kara biber", "sıcak su", "kaynar su", "buz"]);
+    const haveIngredient = (name) => STAPLES.has(normName(name)) || isInPantry(name);
+
+    function putRecipe(k, r) {
+      recipes.items[k] = r;
+      recipes.order = recipes.order.filter((x) => x !== k).concat(k);
+      while (recipes.order.length > RECIPE_MAX) delete recipes.items[recipes.order.shift()];
+      saveRecipes();
+    }
+    function touchRecipe(k) {
+      if (recipes.order[recipes.order.length - 1] === k) return;
+      recipes.order = recipes.order.filter((x) => x !== k).concat(k); saveRecipes();
+    }
+
+    const FRAC = { 0: "", 0.25: "¼", 0.5: "½", 0.75: "¾" };
+    function scaleQty(amount, unit, n) {
+      const nu = normUnit(unit, (Number(amount) || 0) * n);
+      let a = nu.amount; const u = nu.unit;
+      if (!(a > 0)) return u;
+      if (u === "g" || u === "ml") {
+        if (a >= 1000) return `${String(Math.round(a / 100) / 10).replace(".", ",")} ${u === "g" ? "kg" : "l"}`;
+        return `${Math.round(a)} ${u}`;
+      }
+      const q = Math.max(0.25, Math.round(a * 4) / 4);
+      const whole = Math.floor(q);
+      return `${whole || ""}${FRAC[q - whole]}${u ? " " + u : ""}`;
+    }
+    const ingText = (ing, n) => { const q = scaleQty(ing.amount, ing.unit, n); return q ? `${q} ${ing.name}` : ing.name; };
+
+    const RECIPE_SCHEMA = { type: "OBJECT", properties: {
+      title: { type: "STRING" }, totalMinutes: { type: "INTEGER" },
+      ingredients: { type: "ARRAY", items: { type: "OBJECT", properties: { name: { type: "STRING" }, amount: { type: "NUMBER" }, unit: { type: "STRING" } }, required: ["name", "amount", "unit"] } },
+      steps: { type: "ARRAY", items: { type: "STRING" } },
+      safetyNote: { type: "STRING" }, tip: { type: "STRING" }
+    }, required: ["title", "totalMinutes", "ingredients", "steps", "safetyNote", "tip"] };
+
+    async function fetchRecipe(text, slot, day) {
+      const system =
+        "Sen pratik ev yemekleri konusunda uzman bir aşçısın. Vardiyalı çalışan tek bir kişi için kısa, uygulanabilir ve gerçekçi bir tarif yaz. " +
+        "Malzeme miktarlarını TAM 1 KİŞİLİK ver (amount: sayı). Birim olarak g, ml, adet, yemek kaşığı, tatlı kaşığı, çay kaşığı, su bardağı, diş, dilim, tutam, demet kullan. " +
+        "Malzeme adlarını sade yaz (örn. 'tavuk göğsü', 'domates'); parantez veya açıklama ekleme. Tuz, karabiber gibi temel baharatları da listele. " +
+        "steps: 3-8 kısa adım; ısı ve süre varsa adımın içinde yaz. " +
+        "safetyNote: tavuk, hindi, kıyma, et, balık, deniz ürünü veya yumurta içeren tariflerde MUTLAKA iyi pişme kontrolünü (örn. tavuk/kıyma için ortası pembe kalmamalı, suyu berrak olmalı) ve gerekirse saklama uyarısını yaz; bu tür malzeme yoksa boş string ver. " +
+        "tip: isteğe bağlı kısa ipucu veya evde olmayan malzeme için ikame önerisi, yoksa boş string. Çıktı dili: Türkçe.";
+      const user =
+        `Yemek: ${text}\nÖğün: ${t(SLOT_LABEL[slot])}\nO günkü vardiya: ${day.shiftContext || "bilinmiyor"}\n` +
+        `Evdeki malzemeler: ${pantryItems.length ? pantryItems.join(", ") : "belirtilmedi"}`;
+      const r = await callGemini({ system, parts: [{ text: user }], schema: RECIPE_SCHEMA, temperature: 0.3 });
+      const ingredients = (r.ingredients || []).filter((x) => x && String(x.name || "").trim()).map((x) => ({ name: String(x.name).replace(/\(.*?\)/g, "").trim(), amount: Number(x.amount) || 0, unit: String(x.unit || "").trim() }));
+      const steps = (r.steps || []).map((x) => String(x || "").trim()).filter(Boolean);
+      if (!ingredients.length || !steps.length) throw new AppError(t("recipe_bad"));
+      return { title: String(r.title || text).trim(), totalMinutes: Number(r.totalMinutes) || 0, ingredients, steps, safetyNote: String(r.safetyNote || "").trim(), tip: String(r.tip || "").trim() };
+    }
+
+    async function generateRecipe(i, slot, force) {
+      const day = mealPlan && mealPlan.days[i];
+      if (!day) return;
+      const text = day[slot], k = recipeKey(text);
+      const cur = recipeState.get(k);
+      if (cur && cur.loading) return;
+      if (!force && recipes.items[k]) return;
+      recipeState.set(k, { loading: true }); renderMeals();
+      try { putRecipe(k, await fetchRecipe(text, slot, day)); recipeState.delete(k); }
+      catch (e) { recipeState.set(k, { error: errMsg(e) }); }
+      renderMeals();
+    }
+
+    function toggleRecipe(i, slot) {
+      const key = `${i}:${slot}`;
+      if (openRecipes.has(key)) { openRecipes.delete(key); renderMeals(); return; }
+      openRecipes.add(key);
+      const text = mealPlan.days[i][slot], k = recipeKey(text);
+      if (recipes.items[k]) { touchRecipe(k); renderMeals(); } else generateRecipe(i, slot, false);
+    }
+
+    function buildRecipePanel(i, slot, text) {
+      const k = recipeKey(text), st = recipeState.get(k), r = recipes.items[k];
+      const panel = mk("div", "recipe-panel");
+      const retry = () => { const b = mk("button", "chip-btn", t("recipe_retry")); b.type = "button"; b.dataset.act = "recipe-regen"; b.dataset.i = i; b.dataset.slot = slot; return b; };
+      if (st && st.loading) {
+        const l = mk("div", "recipe-loading"); l.appendChild(mk("span", "spinner")); l.appendChild(mk("span", "", t("recipe_loading")));
+        panel.appendChild(l); return panel;
+      }
+      if (st && st.error) { panel.appendChild(mk("div", "recipe-error", st.error)); panel.appendChild(retry()); return panel; }
+      if (!r) { panel.appendChild(retry()); return panel; }
+
+      const n = portions();
+      const head = mk("div", "recipe-head");
+      head.appendChild(mk("span", "recipe-title", r.title));
+      if (r.totalMinutes) head.appendChild(mk("span", "recipe-time", `⏱ ${t("recipe_min", { n: r.totalMinutes })}`));
+      panel.appendChild(head);
+
+      const tog = mk("div", "portion-toggle");
+      [1, 2].forEach((v) => { const b = mk("button", n === v ? "active" : "", t("portion_" + v)); b.type = "button"; b.dataset.act = "portion"; b.dataset.val = v; tog.appendChild(b); });
+      panel.appendChild(tog);
+      if (n > 1) panel.appendChild(mk("div", "recipe-tip", t("portion_hint")));
+
+      panel.appendChild(mk("div", "recipe-sub", t("sub_ing")));
+      const ul = mk("ul", "recipe-ing");
+      let missing = 0;
+      r.ingredients.forEach((ing) => {
+        const have = haveIngredient(ing.name); if (!have) missing++;
+        const li = mk("li", have ? "have" : "");
+        li.appendChild(mk("span", "mark", have ? "✓" : "•")); li.appendChild(mk("span", "ing-text", ingText(ing, n)));
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+
+      panel.appendChild(mk("div", "recipe-sub", t("sub_steps")));
+      const ol = mk("ol", "recipe-steps");
+      r.steps.forEach((st2) => ol.appendChild(mk("li", "", st2)));
+      panel.appendChild(ol);
+
+      if (r.safetyNote) panel.appendChild(mk("div", "warn-box", `⚠️ ${r.safetyNote}`));
+      if (r.tip) panel.appendChild(mk("div", "recipe-tip", `💡 ${r.tip}`));
+
+      const acts = mk("div", "recipe-actions");
+      if (missing) {
+        const sb = mk("button", "chip-btn", t("recipe_shop", { n: missing })); sb.type = "button"; sb.dataset.act = "recipe-shop"; sb.dataset.i = i; sb.dataset.slot = slot; acts.appendChild(sb);
+      } else acts.appendChild(mk("span", "recipe-time", t("recipe_all_home")));
+      const yt = mk("a", "chip-btn", t("recipe_yt"));
+      yt.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(text + " tarifi")}`; yt.target = "_blank"; yt.rel = "noopener";
+      acts.appendChild(yt);
+      const rg = mk("button", "chip-btn", t("recipe_regen")); rg.type = "button"; rg.dataset.act = "recipe-regen"; rg.dataset.i = i; rg.dataset.slot = slot; acts.appendChild(rg);
+      panel.appendChild(acts);
+      return panel;
+    }
+
+    function addRecipeMissing(i, slot) {
+      const r = recipes.items[recipeKey(mealPlan.days[i][slot])];
+      if (!r) return;
+      const n = portions();
+      const existing = new Set(cards.filter((c) => c.category === "shopping" && !c.completed).map((c) => normName(c.text)));
+      const fresh = [];
+      r.ingredients.filter((ing) => !haveIngredient(ing.name)).forEach((ing) => {
+        const q = scaleQty(ing.amount, ing.unit, n);
+        const text = q ? `${ing.name} (${q})` : ing.name;
+        const nk = normName(text);
+        if (existing.has(nk)) return;
+        existing.add(nk); fresh.push(makeCard({ category: "shopping", text }));
+      });
+      if (!fresh.length) return toast(t("recipe_already"));
+      cards = [...fresh, ...cards]; saveCards(); renderCards();
+      toast(t("recipe_added", { n: fresh.length }));
+    }
+
+    $("mealDaysGrid").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-act]");
+      if (!b || !mealPlan) return;
+      const i = Number(b.dataset.i), slot = b.dataset.slot;
+      switch (b.dataset.act) {
+        case "replace": replaceDay(i, b); break;
+        case "recipe": toggleRecipe(i, slot); break;
+        case "portion": UI.portions = Number(b.dataset.val) === 2 ? 2 : 1; saveUI(); renderMeals(); break;
+        case "recipe-shop": addRecipeMissing(i, slot); break;
+        case "recipe-regen": generateRecipe(i, slot, true); break;
+      }
+    });
 
     // ------------------------------------------------------------------ BUGÜN ÖZETİ
     function mapsUrl(from, to) { return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}&travelmode=driving`; }
@@ -1699,7 +1846,7 @@
     backupModal.addEventListener("click", (e) => { if (e.target === backupModal) backupModal.classList.remove("open"); });
 
     $("exportDataBtn").addEventListener("click", () => {
-      const dump = { version: 2, exportedAt: new Date().toISOString(), settings: S, cards, shiftPlan: plan, shiftSel, mealPlan, pantry: pantryItems };
+      const dump = { version: 2, exportedAt: new Date().toISOString(), settings: S, cards, shiftPlan: plan, shiftSel, mealPlan, pantry: pantryItems, recipes };
       const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1719,6 +1866,7 @@
           if (p.shiftPlan && p.shiftPlan.weekStart && Array.isArray(p.shiftPlan.days)) { plan = p.shiftPlan; savePlan(); }
           if (Array.isArray(p.pantry)) { pantryItems = p.pantry.filter((x) => typeof x === "string"); savePantry(); }
           if (p.mealPlan && Array.isArray(p.mealPlan.days)) { mealPlan = p.mealPlan; saveMeals(); }
+          if (p.recipes && Array.isArray(p.recipes.order) && p.recipes.items && typeof p.recipes.items === "object") { recipes = p.recipes; saveRecipes(); }
           if (p.shiftSel && typeof p.shiftSel === "object") { shiftSel = p.shiftSel; saveShiftSel(); }
           if (p.settings && typeof p.settings === "object") { S = { ...DEFAULTS, ...p.settings }; saveSettings(); }
           fullRender(); backupModal.classList.remove("open");
@@ -1732,7 +1880,7 @@
     // ------------------------------------------------------------------ AYARLAR MODALI
     const settingsModal = $("settingsModal");
     function fillSettingsForm() {
-      $("setLang").value = S.lang; $("setModel").value = S.model; $("setProxy").value = S.proxy;
+      $("setModel").value = S.model; $("setProxy").value = S.proxy;
       $("setHome").value = S.home; $("setWork").value = S.work; $("setWake").value = S.wakeBefore;
       $("setCalm").value = S.departCalm; $("setBusy").value = S.departBusy; $("setSleep").value = S.sleepHours; $("setRest").value = S.minRest;
       applyAccent();
@@ -1744,7 +1892,6 @@
     $("saveSettingsBtn").addEventListener("click", () => {
       S = {
         ...S,
-        lang: $("setLang").value === "en" ? "en" : "tr",
         model: $("setModel").value.trim() || DEFAULTS.model,
         proxy: $("setProxy").value.trim(),
         home: $("setHome").value.trim() || DEFAULTS.home,
@@ -1769,7 +1916,7 @@
 
     // ------------------------------------------------------------------ BAŞLANGIÇ
     function fullRender() {
-      applyI18n(); applyAccent();
+      applyAccent();
       applyTheme(document.documentElement.getAttribute("data-theme") || "light");
       refreshApiStatus(false); renderRouteBanner();
       computePlan(); renderPlan(); renderShiftGrid(); renderCards(); renderPantry();
@@ -1787,10 +1934,21 @@
     fullRender();
     const lastTab = safeGet(KEYS.tab);
     if (lastTab && document.getElementById(lastTab)) switchTab(lastTab);
-    setInterval(() => { refreshToday(); }, 60000);
+    setInterval(() => { if (document.visibilityState === "visible") refreshToday(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refreshToday(); renderCards(); } });
 
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      let updateShown = false;
       navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.addEventListener("message", (ev) => {
+        if (ev.data && ev.data.type === "UPDATED" && !updateShown) {
+          updateShown = true;
+          toast(t("update_ready"), () => location.reload(), t("reload"), 20000);
+        }
+      });
+      const askStatus = () => navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage({ type: "STATUS" })).catch(() => {});
+      setTimeout(askStatus, 2500);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") askStatus(); });
     }
   })();
   </script>
